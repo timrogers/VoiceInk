@@ -37,19 +37,6 @@ struct ShortcutRecorder: View {
             .accessibilityLabel(accessibilityLabel)
             .help(accessibilityLabel)
 
-            if shortcut != nil {
-                Button {
-                    recorder.cancel()
-                    ShortcutStore.setShortcut(nil, for: action)
-                    shortcut = nil
-                    onShortcutChanged()
-                } label: {
-                    Image(systemName: "xmark.circle.fill")
-                        .foregroundStyle(.secondary)
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Clear shortcut")
-            }
         }
         .onReceive(NotificationCenter.default.publisher(for: ShortcutStore.shortcutDidChange)) { notification in
             guard let changedAction = notification.object as? ShortcutAction, changedAction == action else { return }

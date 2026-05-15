@@ -107,7 +107,8 @@ struct SettingsView: View {
                 ) {
                     LabeledContent("Shortcut") {
                         ShortcutRecorder(action: .cancelRecorder) {
-                            isCustomCancelEnabled = ShortcutStore.shortcut(for: .cancelRecorder) != nil
+                            isCustomCancelEnabled = true
+                            isCustomCancelExpanded = true
                         }
                             .controlSize(.small)
                     }
